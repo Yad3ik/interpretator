@@ -1,10 +1,14 @@
 #include "scanner/scanner.hpp"
 #include "common/diagnostic.hpp"
 #include "tokens/token.hpp"
+#include "BigInteger.hpp"
+#include <limits>
 
 #include <cassert>
 #include <cctype>
 #include <cstddef>
+
+int64_t max_longlong = std::numeric_limits<long long>::max();
 
 namespace {
     bool IsSpace(char ch) {
@@ -56,6 +60,15 @@ Match Scanner::scanNumber() const {
     auto match = LongestMatch(number_dfa_, cursor_);
 
     assert(match.has_value() && "scanNumber called not from [0-9]");
+    if (match->kind == TokenKind::IntLit){
+        std::string_view number_text = match->end.textSince(cursor_);
+        auto number =  BigInteger(std::string(number_text));
+        if (BigInteger(max_longlong) < number){
+            MFYError err(ErrInfo(Stage::Lex, cursor_.position(), "Число превосходит допустимые размеры"));
+            throw err; 
+        }
+    }
+
     return *match;
 }
 
