@@ -1,1 +1,1 @@
-target_tokens/errors/unclosed_comment.mfy:2:3: lexical error: незакрытый многострочный комментарий
+target_tokens/errors/unclosed_comment.mfy:2:3: lexical error: comment /* hasn't end
