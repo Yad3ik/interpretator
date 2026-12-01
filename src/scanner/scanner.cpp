@@ -64,8 +64,7 @@ Match Scanner::scanNumber() const {
         std::string_view number_text = match->end.textSince(cursor_);
         auto number =  BigInteger(std::string(number_text));
         if (BigInteger(max_longlong) < number){
-            MFYError err(ErrInfo(Stage::Lex, cursor_.position(), "Число превосходит допустимые размеры"));
-            throw err; 
+            error(cursor_.position(), "Число превосходит допустимые размеры");
         }
     }
 
