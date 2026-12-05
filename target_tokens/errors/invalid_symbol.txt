@@ -1,0 +1,1 @@
+target_tokens/errors/invalid_symbol.mfy:1:16: lexical error: invalid symbol '#'
