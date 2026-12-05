@@ -1,6 +1,8 @@
 #include "scanner/scanner.hpp"
 #include "common/diagnostic.hpp"
 #include "tokens/token.hpp"
+#include "BigInteger.hpp"
+#include <limits>
 
 #include <cassert>
 #include <cctype>
@@ -23,6 +25,8 @@ namespace {
 
        return false;
     }
+  
+  int64_t max_longlong = std::numeric_limits<long long>::max();
 }
 
 void Scanner::error(Position pos, std::string msg) const {
@@ -56,6 +60,14 @@ Match Scanner::scanNumber() const {
     auto match = LongestMatch(number_dfa_, cursor_);
 
     assert(match.has_value() && "scanNumber called not from [0-9]");
+    if (match->kind == TokenKind::IntLit){
+        std::string_view number_text = match->end.textSince(cursor_);
+        auto number =  BigInteger(std::string(number_text));
+        if (BigInteger(max_longlong) < number){
+            error(cursor_.position(), "Число превосходит допустимые размеры");
+        }
+    }
+
     return *match;
 }
 

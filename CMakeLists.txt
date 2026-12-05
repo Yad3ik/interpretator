@@ -12,7 +12,7 @@ add_library(mfy_common src/common/diagnostic.cpp src/common/source.cpp)
 target_include_directories(mfy_common PUBLIC ${PROJECT_SOURCE_DIR}/src)
 add_library(mfy_tokens src/tokens/token.cpp)
 target_link_libraries(mfy_tokens PUBLIC mfy_common)
-add_library(mfy_scanner src/scanner/cursor.cpp src/scanner/dfa.cpp src/scanner/automat_gen.cpp src/scanner/scanner.cpp)
+add_library(mfy_scanner src/scanner/cursor.cpp src/scanner/dfa.cpp src/scanner/automat_gen.cpp src/scanner/scanner.cpp src/scanner/BigInteger.cpp)
 target_link_libraries(mfy_scanner PUBLIC mfy_tokens)
 
 add_executable(mfy src/main.cpp)
