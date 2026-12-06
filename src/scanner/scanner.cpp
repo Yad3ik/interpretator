@@ -13,17 +13,14 @@ namespace {
         return ch == ' ' || ch == '\n' || ch == '\t' || ch == '\r';
     }
 
-    std::string modificators[] = {"c", "p", "cp", "pc", 
-        "pp", "cpc", "ppc", "pcp", 
-        "cpp", "pcpc", "cppc", "cpcp", 
-        "pcpc", "cpcpc"};
-
-    bool IsModword(std::string_view lex) {
-       for(auto& mod : modificators) {
-        if(lex == mod) return true;
+    bool IsModword(std::string_view lex) { // [pc]+
+       for(char ch : lex) {
+        if (ch != 'p' && ch != 'c') {
+            return false;
+        }
        }
 
-       return false;
+       return !lex.empty();
     }
   
   int64_t max_longlong = std::numeric_limits<long long>::max();
@@ -216,11 +213,6 @@ std::vector<Token> Tokenize(const Source& src) {
 
     Token token = scanner.next();
     while (token.kind != TokenKind::End) {
-        if (token.kind == TokenKind::Modword) {
-            if (tokens.empty() || tokens.back().kind != TokenKind::Colon)
-                token.kind = TokenKind::Ident;
-        }
-
         tokens.push_back(token);
         token = scanner.next();
     }
