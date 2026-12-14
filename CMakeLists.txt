@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(mfy LANGUAGES CXX)
 
+include(CTest)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -17,3 +19,9 @@ target_link_libraries(mfy_scanner PUBLIC mfy_tokens)
 
 add_executable(mfy src/main.cpp)
 target_link_libraries(mfy PRIVATE mfy_scanner)
+
+if(BUILD_TESTING)
+    add_executable(scanner_api_tests tests/scanner_api_tests.cpp)
+    target_link_libraries(scanner_api_tests PRIVATE mfy_scanner)
+    add_test(NAME scanner_api_tests COMMAND scanner_api_tests)
+endif()

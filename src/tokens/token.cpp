@@ -28,7 +28,7 @@ std::optional<TokenKind> KeywordKind(std::string_view token_text){
         return std::nullopt;
     }
     for (auto& x : kTokenTable){
-        if (token_text == x.text && std::isalpha(x.text[0])) { 
+        if (token_text == x.text && std::isalpha(static_cast<unsigned char>(x.text[0]))) { 
             return x.kind;
         }
     } return std::nullopt;

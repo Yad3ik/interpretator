@@ -190,11 +190,11 @@ Token Scanner::next() {
     char symbol = cursor_.peek();
     Match match{TokenKind::End, cursor_};
 
-    if (std::isdigit(symbol)) {
+    if (std::isdigit(static_cast<unsigned char>(symbol))) {
         match = scanNumber();
     } else if (symbol == '\"') {
         match = scanString();
-    }  else if (std::isalpha(symbol) || symbol == '_') {
+    }  else if (std::isalpha(static_cast<unsigned char>(symbol)) || symbol == '_') {
         match = scanWord();
     } else {
         match = scanOperator(spaces);

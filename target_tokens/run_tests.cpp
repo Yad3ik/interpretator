@@ -18,10 +18,10 @@ std::string describe_symbol(char symbol) {
         case ' ':  return "пробел";
     }
 
-    if (std::isalpha(symbol)) {
+    if (std::isalpha(static_cast<unsigned char>(symbol))) {
         return std::string("буква '") + symbol + "'";
     }
-    if (std::isdigit(symbol)) {
+    if (std::isdigit(static_cast<unsigned char>(symbol))) {
         return std::string("цифра '") + symbol + "'";
     }
     if (!std::isprint(static_cast<unsigned char>(symbol))) {
