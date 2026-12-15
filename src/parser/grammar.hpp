@@ -101,12 +101,13 @@ struct Grammar {
 
 using ProductionIndex = std::size_t;
 
-// [нетерминал][вид текущей лексемы] - индекс в Grammar::productions.
-using ParseTable = std::array<std::array<std::optional<ProductionIndex>, kTokenKindCount>, kNonterminalCount>;
+// [нетерминал][текущий TokenKind] - индекс правила грамматики
+// сложная штука пиздец
+using ParseTable = std::array<std::array<std::optional<ProductionIndex>, kTokenKindCount>, kNonterminalCount>; // парсер по ней и токенам построит ast
 
 const Grammar& MfyGrammar(); // отдает нашу грамматику будет одно создание
 
 
 ParseTable BuildParseTable(const Grammar& grammar);
-
+const ParseTable& MfyParseTable(); // LL разбор
 } // namespace parser
