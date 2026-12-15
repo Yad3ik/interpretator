@@ -6,6 +6,7 @@
 
 #include <cassert>
 #include <cctype>
+#include <charconv>
 #include <cstddef>
 
 namespace {
@@ -57,11 +58,18 @@ Match Scanner::scanNumber() const {
     auto match = LongestMatch(number_dfa_, cursor_);
 
     assert(match.has_value() && "scanNumber called not from [0-9]");
+    const std::string_view number_text = match->end.textSince(cursor_);
     if (match->kind == TokenKind::IntLit){
-        std::string_view number_text = match->end.textSince(cursor_);
         auto number =  BigInteger(std::string(number_text));
         if (BigInteger(max_longlong) < number){
             error(cursor_.position(), "Число превосходит допустимые размеры");
+        }
+    } else if (match->kind == TokenKind::RealLit) {
+        double value{};
+        const auto* begin = number_text.data();
+        const auto result = std::from_chars(begin, begin + number_text.size(), value);
+        if (result.ec == std::errc::result_out_of_range) {
+            error(cursor_.position(), "Число превосходит допустимый диапазон");
         }
     }
 
