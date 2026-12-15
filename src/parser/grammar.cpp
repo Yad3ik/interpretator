@@ -307,14 +307,6 @@ std::optional<ProductionIndex> PreferParenthesizedFor(
     return std::nullopt;
 }
 
-std::string_view LookaheadSource(const SequenceFirst& rhs, const TokenSet& follow,
-                                 std::size_t token) {
-    if (!rhs.tokens.test(token)) {
-        return "FOLLOW";
-    }
-    return rhs.nullable && follow.test(token) ? "FIRST и FOLLOW" : "FIRST";
-}
-
 } // namespace
 
 ParseTable BuildParseTable(const Grammar& grammar) {
