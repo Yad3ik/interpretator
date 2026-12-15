@@ -15,7 +15,7 @@ target_link_libraries(mfy_tokens PUBLIC mfy_common)
 add_library(mfy_scanner src/scanner/cursor.cpp src/scanner/dfa.cpp src/scanner/automat_gen.cpp src/scanner/scanner.cpp src/scanner/BigInteger.cpp)
 target_link_libraries(mfy_scanner PUBLIC mfy_tokens)
 
-add_library(mfy_parser src/parser/grammar.cpp)
+add_library(mfy_parser src/parser/grammar.cpp src/parser/parser.cpp src/parser/ast_builder.cpp)
 target_link_libraries(mfy_parser PUBLIC mfy_tokens)
 
 add_executable(mfy src/main.cpp)
