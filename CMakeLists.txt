@@ -22,4 +22,4 @@ add_library(mfy_parser src/parser/grammar.cpp src/parser/parser.cpp src/parser/a
 target_link_libraries(mfy_parser PUBLIC mfy_ast)
 
 add_executable(mfy src/main.cpp)
-target_link_libraries(mfy PRIVATE mfy_scanner)
+target_link_libraries(mfy PRIVATE mfy_scanner mfy_parser)
