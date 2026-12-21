@@ -1,0 +1,6 @@
+Program @1:1-1:19
+  Let names=[x] @1:1-1:19
+    TypeSpec base=int @1:8-1:10
+    Binary op=+ @1:14-1:18
+      IntLit 1 @1:14-1:14
+      IntLit 2 @1:18-1:18

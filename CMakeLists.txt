@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(mfy LANGUAGES CXX)
 
+include(CTest)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -23,3 +25,12 @@ target_link_libraries(mfy_parser PUBLIC mfy_ast)
 
 add_executable(mfy src/main.cpp)
 target_link_libraries(mfy PRIVATE mfy_scanner mfy_parser)
+
+if(BUILD_TESTING)
+    add_executable(parser_api_tests tests/parser_api_tests.cpp)
+    target_link_libraries(parser_api_tests PRIVATE mfy_scanner mfy_parser)
+    add_test(NAME parser_api_tests COMMAND parser_api_tests)
+    add_test(NAME ast_output
+        COMMAND ${CMAKE_COMMAND} "-DMFY=$<TARGET_FILE:mfy>"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_ast_output.cmake")
+endif()
